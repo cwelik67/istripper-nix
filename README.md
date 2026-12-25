@@ -4,38 +4,32 @@
 
 Tux jest w paczce jako ikona aplikacji (`istripper-tux`).
 
-Port iStrippera na Nix / NixOS. iStripper to własnościowy program
-Totem Entertainment na Windowsa — ten flake **nie redistribuuje**
-instalatora ani binarek. Buduje wrapper, który przy pierwszym
-uruchomieniu instaluje oficjalny `setup-istripper.exe` w prefiksie
-Wine (z nixpkgs) i potem odpala `vghd.exe`.
+**Natywny iStripper na Linuxa w Nix flake.** Domyślny pakiet
+`istripper-native` to natywna aplikacja GTK4: bezramkowe okno
+na pulpicie, odtwarzanie shows z `~/Videos/istripper`, Tux w rogu.
+Żadnego Wine, żadnej emulacji.
 
-Tylko dla dorosłych (18+). Konto i kredyty iStrippera zakładasz sam
-na istripper.com.
+Uczciwie: oficjalny iStripper Totem Entertainment jest zamknięty
+i nie ma wersji na Linuxa, więc natywny pakiet to reimplementacja
+idei desktopowego odtwarzacza, a nie binarka Totema. Nie obchodzi
+kont, kredytów ani DRM iStrippera. Tylko dla dorosłych (18+).
 
-## Użycie
-
-1. Pobierz `setup-istripper.exe` z https://www.istripper.com
-   do `~/Downloads/`.
-2. Odpal:
+## Użycie (natywne)
 
 ```sh
-nix run github:cwel/istripper-nix
+nix run github:cwelik67/istripper-nix
 # albo lokalnie:
 nix run .
-# inny instalator:
-ISTRIPPER_INSTALLER=/sciezka/setup-istripper.exe nix run .
 ```
 
-Prefiks Wine: `~/.local/share/istripper-nix/prefix`
-(zmienisz przez `ISTRIPPER_PREFIX`).
+Shows wrzuć do `~/Videos/istripper/` albo otwórz przyciskiem
+„Otwórz show”.
 
 ## NixOS
 
 ```nix
 {
-  inputs.istripper.url = "github:cwel/istripper-nix";
-  # w konfiguracji:
+  inputs.istripper.url = "github:cwelik67/istripper-nix";
   imports = [ inputs.istripper.nixosModules.default ];
   programs.istripper.enable = true;
 }
@@ -44,9 +38,17 @@ Prefiks Wine: `~/.local/share/istripper-nix/prefix`
 ## Build
 
 ```sh
-nix build .#istripper
+nix build .#istripper-native
 ```
+
+## Wariant Wine (opcjonalny, legacy)
+
+W flake'u jest też `packages.istripper` — wrapper Wine dla
+oficjalnego instalatora Windows (`setup-istripper.exe`
+z istripper.com, nie redistribuowany w repo). To tylko dodatek;
+domyślny i polecany jest natywny pakiet powyżej.
 
 ## Licencja
 
-Wrapper: MIT. iStripper: własnościowy, © Totem Entertainment.
+Kod natywny i wrapper: MIT. iStripper: własnościowy,
+© Totem Entertainment.

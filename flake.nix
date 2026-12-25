@@ -1,5 +1,5 @@
 {
-  description = "iStripper port for Nix/NixOS (Wine wrapper, installer not redistributed)";
+  description = "Native iStripper player for Nix/NixOS (GTK4, with Tux)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
 
@@ -26,9 +26,9 @@
 
       nixosModules.default = { config, lib, ... }: {
         options.programs.istripper.enable =
-          lib.mkEnableOption "iStripper (Wine wrapper)";
+          lib.mkEnableOption "iStripper native";
         config = lib.mkIf config.programs.istripper.enable {
-          environment.systemPackages = [ istripper ];
+          environment.systemPackages = [ istripper-native ];
         };
       };
 
