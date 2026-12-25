@@ -11,16 +11,17 @@
         config.allowUnfree = true;
       };
       istripper = pkgs.callPackage ./package.nix { };
+      istripper-native = pkgs.callPackage ./package-native.nix { };
     in
     {
       packages.${system} = {
-        inherit istripper;
-        default = istripper;
+        inherit istripper istripper-native;
+        default = istripper-native;
       };
 
       apps.${system}.default = {
         type = "app";
-        program = "${istripper}/bin/istripper";
+        program = "${istripper-native}/bin/istripper-native";
       };
 
       nixosModules.default = { config, lib, ... }: {

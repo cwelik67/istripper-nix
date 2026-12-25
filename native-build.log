@@ -1,0 +1,7 @@
+warning: Git tree '/home/hatch/workspace/istripper-nix' is dirty
+this derivation will be built:
+  /nix/store/qj9d82f85n67sbrvyq8m0ja2dqcvf6pv-istripper-native-0.1.0.drv
+this path will be fetched (31.6 KiB download, 130.9 KiB unpacked):
+  /nix/store/zfiwajrqhjhkygqmg6y7gmckm739xxca-pango-1.56.3-bin
+copying path '/nix/store/zfiwajrqhjhkygqmg6y7gmckm739xxca-pango-1.56.3-bin' from 'https://cache.nixos.org'...
+building '/nix/store/qj9d82f85n67sbrvyq8m0ja2dqcvf6pv-istripper-native-0.1.0.drv'...
