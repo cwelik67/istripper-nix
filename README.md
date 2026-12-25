@@ -1,31 +1,34 @@
 # istripper-nix
 
-![Tux w czapce Mikołaja](assets/tux.svg)
+![Tux in a Santa hat](assets/tux.svg)
 
-Tux jest w paczce jako ikona aplikacji (`istripper-tux`).
+**Native iStripper-style desktop player for Linux, packaged as a Nix
+flake.** The default package, `istripper-native`, is a native GTK4
+application: a frameless desktop window, show playback from
+`~/Videos/istripper`, and Tux in the corner (also installed as the
+`istripper-tux` application icon). No Wine, no emulation.
 
-**Natywny iStripper na Linuxa w Nix flake.** Domyślny pakiet
-`istripper-native` to natywna aplikacja GTK4: bezramkowe okno
-na pulpicie, odtwarzanie shows z `~/Videos/istripper`, Tux w rogu.
-Żadnego Wine, żadnej emulacji.
+> **Honest note:** the official iStripper by Totem Entertainment is
+> closed-source and has no Linux version, so the native package is a
+> reimplementation of the desktop-player idea, not Totem's binary. It
+> does not bypass iStripper accounts, credits, or DRM. Adults only
+> (18+).
 
-Uczciwie: oficjalny iStripper Totem Entertainment jest zamknięty
-i nie ma wersji na Linuxa, więc natywny pakiet to reimplementacja
-idei desktopowego odtwarzacza, a nie binarka Totema. Nie obchodzi
-kont, kredytów ani DRM iStrippera. Tylko dla dorosłych (18+).
+## Installation
 
-## Użycie (natywne)
+Run it directly without installing:
 
 ```sh
 nix run github:cwelik67/istripper-nix
-# albo lokalnie:
-nix run .
 ```
 
-Shows wrzuć do `~/Videos/istripper/` albo otwórz przyciskiem
-„Otwórz show”.
+Or add it to your Nix profile:
 
-## NixOS
+```sh
+nix profile install github:cwelik67/istripper-nix
+```
+
+### NixOS
 
 ```nix
 {
@@ -35,20 +38,39 @@ Shows wrzuć do `~/Videos/istripper/` albo otwórz przyciskiem
 }
 ```
 
-## Build
+### Build from source
 
 ```sh
 nix build .#istripper-native
+./result/bin/istripper-native --help
 ```
 
-## Wariant Wine (opcjonalny, legacy)
+## Usage
 
-W flake'u jest też `packages.istripper` — wrapper Wine dla
-oficjalnego instalatora Windows (`setup-istripper.exe`
-z istripper.com, nie redistribuowany w repo). To tylko dodatek;
-domyślny i polecany jest natywny pakiet powyżej.
+```sh
+istripper-native
+```
 
-## Licencja
+- Put your shows in `~/Videos/istripper/`; they play in a loop as a
+  playlist.
+- Use the **Open show** button to pick a video file manually.
+- Use the **Next** button to skip to the next show, and the close
+  button to quit.
 
-Kod natywny i wrapper: MIT. iStripper: własnościowy,
-© Totem Entertainment.
+## Optional Wine variant (legacy)
+
+The flake also provides `packages.istripper`, a Wine wrapper for the
+official Windows installer (`setup-istripper.exe` from
+istripper.com, not redistributed in this repository). It is an
+optional extra; the native package above is the default and the
+recommended one.
+
+```sh
+nix run github:cwelik67/istripper-nix#istripper
+```
+
+## License
+
+Native player and wrapper code: MIT.
+iStripper is proprietary software, © Totem Entertainment.
+This project is not affiliated with Totem Entertainment.
